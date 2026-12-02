@@ -2,66 +2,87 @@ package p796_rotate_string;
 
 import static org.junit.Assert.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertTrue;
+import static org.junit.jupiter.params.provider.Arguments.arguments;
 
-import org.junit.jupiter.api.Test;
+import java.lang.annotation.ElementType;
+import java.lang.annotation.Retention;
+import java.lang.annotation.RetentionPolicy;
+import java.lang.annotation.Target;
+import java.util.stream.Stream;
+
+import org.junit.jupiter.api.Named;
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.Arguments;
+import org.junit.jupiter.params.provider.MethodSource;
 
 class SolutionTest {
 
-    private final Solution s = new Solution();
-
-    @Test
-    void shouldReturnTrueWhenStringsAreIdentical() {
-        assertTrue(s.rotateString("abcde", "abcde"));
+    @Target(ElementType.METHOD)
+    @Retention(RetentionPolicy.RUNTIME)
+    @ParameterizedTest(name = "{0}")
+    @MethodSource("solvers")
+    @interface TestEachSolver {
     }
 
-    @Test
-    void shouldReturnTrueForSingleCharacterStrings() {
-        assertTrue(s.rotateString("a", "a"));
+    static Stream<Arguments> solvers() {
+        return Stream.of(
+                arguments(Named.of("built-in substring search", new SolutionVariants.BuiltInSubstringSearchSolver())),
+                arguments(Named.of("Knuth-Morris-Pratt", new SolutionVariants.KnuthMorrisPrattSolver())));
     }
 
-    @Test
-    void shouldReturnFalseForDifferentSingleCharacters() {
-        assertFalse(s.rotateString("a", "b"));
+    @TestEachSolver
+    void shouldReturnTrueWhenStringsAreIdentical(SolutionVariants.Solver solver) {
+        assertTrue(solver.rotateString("abcde", "abcde"));
     }
 
-    @Test
-    void shouldReturnTrueWhenRotatedByOnePosition() {
-        assertTrue(s.rotateString("abcde", "bcdea"));
+    @TestEachSolver
+    void shouldReturnTrueForSingleCharacterStrings(SolutionVariants.Solver solver) {
+        assertTrue(solver.rotateString("a", "a"));
     }
 
-    @Test
-    void shouldReturnTrueWhenRotatedByLastPosition() {
-        assertTrue(s.rotateString("abcde", "eabcd"));
+    @TestEachSolver
+    void shouldReturnFalseForDifferentSingleCharacters(SolutionVariants.Solver solver) {
+        assertFalse(solver.rotateString("a", "b"));
     }
 
-    @Test
-    void shouldReturnTrueWhenAllCharactersAreIdentical() {
-        assertTrue(s.rotateString("aaaa", "aaaa"));
+    @TestEachSolver
+    void shouldReturnTrueWhenRotatedByOnePosition(SolutionVariants.Solver solver) {
+        assertTrue(solver.rotateString("abcde", "bcdea"));
     }
 
-    @Test
-    void shouldHandleRepeatedCharacters() {
-        assertTrue(s.rotateString("aab", "aba"));
+    @TestEachSolver
+    void shouldReturnTrueWhenRotatedByLastPosition(SolutionVariants.Solver solver) {
+        assertTrue(solver.rotateString("abcde", "eabcd"));
     }
 
-    @Test
-    void shouldReturnFalseWhenRepeatedCharactersAreNotAValidRotation() {
-        assertFalse(s.rotateString("aab", "abb"));
+    @TestEachSolver
+    void shouldReturnTrueWhenAllCharactersAreIdentical(SolutionVariants.Solver solver) {
+        assertTrue(solver.rotateString("aaaa", "aaaa"));
     }
 
-    @Test
-    void shouldReturnFalseWhenStringsHaveDifferentLengths() {
-        assertFalse(s.rotateString("abc", "ab"));
+    @TestEachSolver
+    void shouldHandleRepeatedCharacters(SolutionVariants.Solver solver) {
+        assertTrue(solver.rotateString("aab", "aba"));
     }
 
-    @Test
-    void shouldReturnTrueForEmptyStrings() {
-        assertTrue(s.rotateString("", ""));
+    @TestEachSolver
+    void shouldReturnFalseWhenRepeatedCharactersAreNotAValidRotation(SolutionVariants.Solver solver) {
+        assertFalse(solver.rotateString("aab", "abb"));
     }
 
-    @Test
-    void shouldReturnFalseWhenStringsContainSameCharactersInDifferentOrder() {
-        assertFalse(s.rotateString("abc", "acb"));
+    @TestEachSolver
+    void shouldReturnFalseWhenStringsHaveDifferentLengths(SolutionVariants.Solver solver) {
+        assertFalse(solver.rotateString("abc", "ab"));
+    }
+
+    @TestEachSolver
+    void shouldReturnTrueForEmptyStrings(SolutionVariants.Solver solver) {
+        assertTrue(solver.rotateString("", ""));
+    }
+
+    @TestEachSolver
+    void shouldReturnFalseWhenStringsContainSameCharactersInDifferentOrder(SolutionVariants.Solver solver) {
+        assertFalse(solver.rotateString("abc", "acb"));
     }
 
 }
