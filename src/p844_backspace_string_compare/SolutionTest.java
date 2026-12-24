@@ -27,7 +27,8 @@ class SolutionTest {
     static Stream<Arguments> solvers() {
         return Stream.of(
                 arguments(Named.of("stack", new SolutionVariants.StackSolver())),
-                arguments(Named.of("stringbuilder", new SolutionVariants.StringBuilderSolver())));
+                arguments(Named.of("stringbuilder", new SolutionVariants.StringBuilderSolver())),
+                arguments(Named.of("two pointer", new SolutionVariants.TwoPointerSolver())));
     }
 
     @TestEachSolver
